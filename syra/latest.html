@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYRA — Latest</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="hero">
+    <div class="hero__topbar">
+      <div class="hero__actions">
+        <a href="index.html">Home</a>
+        <a href="#">Menu</a>
+      </div>
+    </div>
+
+    <div class="hero__bg-type" aria-hidden="true">SYRA</div>
+
+    <div class="hero__content">
+      <div class="hero__grid">
+        <div class="hero__img">
+          <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1400&auto=format&fit=crop" alt="Model with bag" />
+        </div>
+        <div class="hero__img">
+          <img src="https://images.unsplash.com/photo-1544027993-37dbfe43562a?q=80&w=1400&auto=format&fit=crop" alt="Model with coat" />
+        </div>
+      </div>
+
+      <h1 class="hero__title">Fall Winter 2025</h1>
+      <button class="hero__cta" onclick="window.location='index.html'">Explore Women's Collection</button>
+    </div>
+
+    <div class="hero__foot">© <script>document.write(new Date().getFullYear());</script> SYRA</div>
+  </section>
+
+  <section class="feature">
+    <div class="feature__wrap">
+      <div class="feature__media">
+        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1600&auto=format&fit=crop" alt="Model with bag" />
+      </div>
+      <div class="feature__caption">Model with bag</div>
+    </div>
+  </section>
+
+  <script>
+    const hero = document.querySelector('.hero');
+    const heroTopbar = document.querySelector('.hero__topbar');
+    const heroBgType = document.querySelector('.hero__bg-type');
+    let heroBgLocked = false;
+    const lockHeroBg = (topbarRect) => {
+      if (!heroBgType) {
+        return;
+      }
+      heroBgLocked = true;
+      heroBgType.classList.add('hero__bg-type--locked');
+      heroBgType.classList.remove('hero__bg-type--floating');
+      heroBgType.style.position = 'fixed';
+      heroBgType.style.left = '50%';
+      heroBgType.style.top = `${Math.max(topbarRect.top, 0)}px`;
+    };
+    const unlockHeroBg = () => {
+      if (!heroBgType) {
+        return;
+      }
+      heroBgLocked = false;
+      heroBgType.classList.remove('hero__bg-type--locked');
+      heroBgType.classList.remove('hero__bg-type--floating');
+      heroBgType.style.position = 'absolute';
+      heroBgType.style.left = '50%';
+      heroBgType.style.top = '50%';
+    };
+    const updateHeroBg = () => {
+      if (!hero || !heroTopbar || !heroBgType) {
+        return;
+      }
+      if (window.scrollY === 0) {
+        hero.classList.remove('hero--scrolled');
+        unlockHeroBg();
+        return;
+      }
+      hero.classList.add('hero--scrolled');
+      const heroRect = hero.getBoundingClientRect();
+      const topbarRect = heroTopbar.getBoundingClientRect();
+      if (topbarRect.top <= 0) {
+        heroBgType.classList.add('hero__bg-type--locked');
+        heroBgType.classList.remove('hero__bg-type--floating');
+        if (!heroBgLocked) {
+          lockHeroBg(topbarRect);
+        } else {
+          heroBgType.style.top = `${Math.max(topbarRect.top, 0)}px`;
+        }
+        return;
+      }
+      if (heroBgLocked) {
+        unlockHeroBg();
+      }
+      const relativeTop = topbarRect.top - heroRect.top;
+      heroBgType.classList.add('hero__bg-type--floating');
+      heroBgType.classList.remove('hero__bg-type--locked');
+      heroBgType.style.position = 'absolute';
+      heroBgType.style.left = '50%';
+      heroBgType.style.top = `${Math.max(relativeTop, 0)}px`;
+    };
+    document.addEventListener('scroll', updateHeroBg, { passive: true });
+    updateHeroBg();
+  </script>
+</body>
+</html>
