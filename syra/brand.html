@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYRA Brand</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="brand-section active" id="brand-section">
+    <div class="brand-content">
+      <header class="brand-header">
+        <h1 class="brand-title">SYRA</h1>
+        <p class="subtitle" id="selected-location"></p>
+      </header>
+
+      <main class="brand-main">
+        <section class="content-card">
+          <div class="card-icon">💡</div>
+          <h2 class="card-title">Brand Overview</h2>
+          <p class="card-text">Modern luxury rooted in transformation and quiet confidence.</p>
+        </section>
+
+        <section class="content-card">
+          <div class="card-icon">📚</div>
+          <h2 class="card-title">Brand Story / About</h2>
+          <p class="card-text">A ritual reimagined—restraint, texture, and sculptural silhouettes.</p>
+        </section>
+
+        <section class="content-card">
+          <div class="card-icon">✨</div>
+          <h2 class="card-title">Design Philosophy</h2>
+          <p class="card-text">Cinematic minimalism: clean lines, organic materials, timeless form.</p>
+        </section>
+
+        <section class="content-card">
+          <div class="card-icon">🎯</div>
+          <h2 class="card-title">Brand Values</h2>
+          <p class="card-text">Transformation. Quiet confidence. Timeless design. Conscious creation.</p>
+        </section>
+
+        <section class="content-card">
+          <div class="card-icon">👗</div>
+          <h2 class="card-title">Collections & Signature Pieces</h2>
+          <p class="card-text">Essentials, ritual wear, and signature textures in elevated neutrals.</p>
+        </section>
+
+        <section class="content-card">
+          <div class="card-icon">🌟</div>
+          <h2 class="card-title">The SYRA Customer</h2>
+          <p class="card-text">Authentic, intentional, and drawn to quiet, enduring style.</p>
+        </section>
+      </main>
+
+      <section class="gallery-section" id="explore-section">
+        <h2 class="gallery-title">Explore the latest styles</h2>
+        <div class="gallery-grid">
+          <a class="gallery-card" href="#" aria-label="Women's Handbags">
+            <div class="gallery-media">
+              <img src="https://images.unsplash.com/photo-1584917865442-f818d3a49a05?q=80&w=1200&auto=format&fit=crop" alt="Women's Handbags" />
+            </div>
+            <h3 class="gallery-caption">Women's Handbags</h3>
+          </a>
+
+          <a class="gallery-card" href="#" aria-label="Women's Shoes">
+            <div class="gallery-media">
+              <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1200&auto=format&fit=crop" alt="Women's Shoes" />
+            </div>
+            <h3 class="gallery-caption">Women's Shoes</h3>
+          </a>
+
+          <a class="gallery-card" href="#" aria-label="Men's Bags">
+            <div class="gallery-media">
+              <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?q=80&w=1200&auto=format&fit=crop" alt="Men's Bags" />
+            </div>
+            <h3 class="gallery-caption">Men's Bags</h3>
+          </a>
+
+          <a class="gallery-card" href="#" aria-label="Men's Shoes">
+            <div class="gallery-media">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="Men's Shoes" />
+            </div>
+            <h3 class="gallery-caption">Men's Shoes</h3>
+          </a>
+        </div>
+      </section>
+
+      <section class="content-card content-card--vision" id="vision-section">
+        <div class="card-icon" align="center" style="text-align:center">🔮</div>
+        <h2 class="card-title" align="center" style="text-align:center">Our Vision</h2>
+        <p class="card-text">Sustainable minimalist design that empowers daily transformation.</p>
+        <p class="card-text">We imagine a world where getting dressed is a quiet act of power—an intimate ritual that aligns who you are with who you are becoming. SYRA exists to refine that moment with timeless design, ethical craft, and materials chosen for longevity over seasonality.</p>
+        <p class="card-text"><strong>Design Direction:</strong> elevate essentials through architectural silhouettes, refined textures, and restrained detailing that reads as quietly luxurious.</p>
+        <p class="card-text"><strong>Materials & Craft:</strong> prioritize organic fibers, low-impact dyes, and traceable supply chains with partners who share our standards.</p>
+        <p class="card-text"><strong>Community:</strong> build a global network that celebrates self-expression with intention—education, care guides, and circular programs to extend garment life.</p>
+        <p class="card-text highlight-text">Our promise: fewer, better, lasting pieces that feel like confidence you can wear.</p>
+      </section>
+      <div class="cta-row cta-row--end">
+        <button class="arrow-button" id="shop-now-btn">View More <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span align="center" style="text-align:center">&copy; <span id="year"></span>🍀cyberAlien🍀. All rights reserved. | Designed and Developed by <a href="https://github.com/cyberAlien00101" target="_blank">cyberAlien</a></span>
+  </footer>
+
+  <div class="page-transition-overlay active" id="page-transition"></div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      const locationValue = params.get('location');
+      const labelParam = params.get('label');
+      const locationElement = document.getElementById('selected-location');
+      const overlay = document.getElementById('page-transition');
+
+      const locationMap = {
+        us: 'United States',
+        uk: 'United Kingdom',
+        fr: 'France',
+        it: 'Italy',
+        de: 'Germany',
+        jp: 'Japan',
+        ae: 'United Arab Emirates',
+        au: 'Australia',
+        ca: 'Canada',
+        zw: 'Zimbabwe',
+        other: 'Global'
+      };
+
+      let locationLabel = labelParam;
+
+      if (!locationLabel && locationValue) {
+        locationLabel = locationMap[locationValue] || locationValue;
+      }
+
+      if (locationElement) {
+        if (locationLabel) {
+          locationElement.textContent = `Curated for ${locationLabel}`;
+          locationElement.style.display = 'block';
+        } else {
+          locationElement.style.display = 'none';
+        }
+      }
+
+      if (overlay) {
+        requestAnimationFrame(() => {
+          overlay.classList.remove('active');
+        });
+      }
+
+      const viewBtn = document.getElementById('shop-now-btn');
+      if (!viewBtn) return;
+
+      viewBtn.addEventListener('click', () => {
+        if (overlay) {
+          overlay.classList.add('active');
+        }
+
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          window.location.href = 'latest.html';
+        }, 1100);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SYRA - Lifestyle & Fashion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="landing-container" id="landing-section">
+    <div class="landing-content">
+      <div class="brand-section">
+        <div class="brand-content">
+          <header class="brand-header">
+            <h1 class="brand-title">SYRA</h1>
+          </header>
+          <p class="subtitle">Please, select a location to continue</p>
+          <div class="form-container">
+            <select class="location-select" id="location-selector">
+              <option value="">Select your Country/Region</option>
+              <option value="us">United States</option>
+              <option value="uk">United Kingdom</option>
+              <option value="fr">France</option>
+              <option value="it">Italy</option>
+              <option value="de">Germany</option>
+              <option value="jp">Japan</option>
+              <option value="ae">United Arab Emirates</option>
+              <option value="au">Australia</option>
+              <option value="ca">Canada</option>
+              <option value="zw">Zimbabwe</option>
+              <option value="other">Other</option>
+            </select>
+            <button class="shop-button" id="continue-btn">Continue</button>
+          </div>
+          <div class="tagline">
+            <p>........................</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="landing-footer">
+    <span align="center" style="text-align:center">&copy; <span id="year"></span>🍀cyberAlien🍀. All rights reserved. | Designed and Developed by <a href="https://github.com/cyberAlien00101" target="_blank">cyberAlien</a></span>
+  </footer>
+
+  <div class="page-transition-overlay" id="page-transition"></div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    (function() {
+      const continueButton = document.getElementById('continue-btn');
+      if (!continueButton) return;
+
+      const overlay = document.getElementById('page-transition');
+
+      continueButton.addEventListener('click', () => {
+        const locationSelect = document.getElementById('location-selector');
+        if (!locationSelect) return;
+
+        if (!locationSelect.value) {
+          locationSelect.style.borderColor = 'var(--accent-gold)';
+          locationSelect.style.animation = 'shake 0.5s';
+          setTimeout(() => {
+            locationSelect.style.animation = '';
+            locationSelect.style.borderColor = '';
+          }, 500);
+          return;
+        }
+
+        if (overlay) {
+          overlay.classList.add('active');
+        }
+
+        const selectedOption = locationSelect.options[locationSelect.selectedIndex];
+        const params = new URLSearchParams();
+        params.set('location', locationSelect.value);
+
+        if (selectedOption && selectedOption.text) {
+          params.set('label', selectedOption.text.trim());
+        }
+
+        setTimeout(() => {
+          window.location.href = `brand.html?${params.toString()}`;
+        }, 1100);
+      });
+    })();
+  </script>
+</body>
+</html>
